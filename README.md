@@ -88,25 +88,32 @@ TC-01	2N7000 Level Shifter
 SDA_5V & SCL_5V ≈ 5.0 V.	SDA_3V3 & SCL_3V3 = 3.73V
 SDA_5V & SCL_5V = 4.61V	[X] P
 [ ] F
+
 TC-02	Shared I²C Bus
 (Partial — Dec 9)	Initialize I²C on GPIO 38/37; read MPU-6050 WHO_AM_I & print test text on LCD1602.	MPU-6050 responds (0x68); bright 5 V LCD displays clear text (0x27 or 0x3F).	MPU-6050 responded with 0x69 (connected to 3v3) and LCD displayed clear text when using address 0x27	[X] P
 [ ] F
+
 TC-03	Keypad & RGB Check
 (Partial — Dec 9)	Press keys 0–9 and '*' on keypad; test RGB Red, Green, and Blue functions.	Serial prints exact pressed keys; RGB clearly lights Red, Green, and Blue.	The keypad can read the correct keys and print them to serial and the RGB LED can cycle through all three colors	[X] P
 [ ] F
+
 TC-04	Power-Up & Idle
 (Partial — Dec 9)	Reset/power on ESP32-S3 and do not press any keys.	RGB = BLUE (Ready); LCD shows "Enter Key Code:"; Serial prints "System running...".	The RGB is BLUE, the LCD displays “Enter Key Code:” and the serial monitor prints “System running…” to prove non-blocking.	[X] P
 [ ] F
+
 TC-05	Correct 4-Digit PIN
 (Final — Dec 14)	Enter your correct 4-digit PIN on the keypad.	RGB = GREEN (5 s); LCD shows "Access Granted!" then Accel (3 s), Gyro (3 s), Temp (3 s); Serial prints matching values; returns to Idle.	RGB = GREEN (8 s); LCD shows "Access Granted!" (2s) then Accel (2 s), Gyro (2 s), Temp (2 s); Serial prints matching values; returns to Idle. Some values were changed to speed up the process.	[X] P
 [ ] F
+
 TC-06	Incorrect 4-Digit PIN
 (Final — Dec 14)	Enter an incorrect 4-digit PIN on the keypad.	RGB = RED (2 s); LCD shows "Access Denied!"; Serial prints "Access Denied"; buffer clears & returns to Idle (Blue).	RGB = RED (2 s); LCD shows "Access Denied!"; Serial prints "Access Denied"; buffer clears & returns to Idle (Blue).	[X] P
 [ ] F
+
 TC-07	Clear Key ('*') &
 No-Input Idle
 (Final — Dec 14)	Enter 2 digits, press '*', then wait 10 seconds with no input.	LCD shows "Cleared!" (1 s) then resets to "Enter Key Code:"; RGB stays BLUE; Serial prints "System running..." with no false triggers.	LCD shows "Cleared!" (1 s) then resets to "Enter Key Code:"; RGB stays BLUE; Serial prints "System running..." with no false triggers.	[X] P
 [ ] F
+
 TC-08	HAL Build &
 Repeatability
 (Final — Dec 14)	Clean-build multi-file project; run Wrong PIN → Clear ('*') → Correct PIN back-to-back.	Compiles cleanly from .h/.c/main.c; every cycle resets cleanly with no freeze or stuck LED/LCD.	Compiles cleanly from .h/.c/main.c; every cycle resets cleanly with no freeze or stuck LED/LCD.	[X] P
