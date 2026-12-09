@@ -53,7 +53,8 @@ Briefly list the `.h` and `.c` files inside your `main/` folder and what each mo
 
 > Upload a clear, well-lit photo of your wired breadboard (showing the ESP32-S3, 2N7000 level shifter, LCD1602, MPU-6050, RGB LED, and Keypad) into an `images/` folder in your repo and update the filename below.
 
-![Working Breadboard Circuit](images/circuit.jpg)
+<img width="4000" height="3000" alt="Breadboard Layout" src="https://github.com/user-attachments/assets/0aad1a52-acf5-4b2b-8534-75f44a9341bb" />
+
 
 ---
 
