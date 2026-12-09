@@ -27,9 +27,9 @@ Fill in the exact GPIO pins you used on your ESP32-S3-DevKitC-1:
 | **Shared I²C Bus** | SDA (3.3 V side) | `GPIO 38` | Shared by MPU-6050 (`0x68`) & 2N7000 Level Shifter (`SDA_3V3`) |
 | **Shared I²C Bus** | SCL (3.3 V side) | `GPIO 37` | Shared by MPU-6050 (`0x68`) & 2N7000 Level Shifter (`SCL_3V3`) |
 | **MPU-6050 (I²C)** | VCC / GND | — | `3.3 V` / `GND` (Address: `0x68`, AD0 → GND) |
-| **LCD1602 (I²C)** | VCC / GND / SDA_5V / SCL_5V | via 2N7000 | `5 V` / `GND` (Address: `[0x27 or 0x3F]`) |
+| **LCD1602 (I²C)** | VCC / GND / SDA_5V / SCL_5V | via 2N7000 | `5 V` / `GND` (Address: `0x27`) |
 | **2N7000 Level Shifter** | 2× 2N7000 + 4× 10 kΩ | `GPIO 38 / 37` | Gate → `3.3 V`, Source → `3.3 V` side, Drain → `5 V` side |
-| **RGB LED** | Red | `GPIO 4` | 220–330 Ω resistor (`[Common Cathode / Common Anode]`) |
+| **RGB LED** | Red | `GPIO 4` | 220–330 Ω resistor (`Common Anode`) |
 | **RGB LED** | Green | `GPIO 6` | 220–330 Ω resistor |
 | **RGB LED** | Blue | `GPIO 7` | 220–330 Ω resistor |
 | **4×4 Keypad** | Row 1 – Row 4 | `GPIO 15, 16, 17, 18` |  |
